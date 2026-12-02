@@ -124,6 +124,7 @@ nav:
           - "UD5 + UD6 · Batería guiada: IDS, WAF y bastionado": unidades/ud05-06-bateria/
       - Prácticas:
           - "P2 · Bodegas Atlántico": practicas/p2-bodegas/
+      - "🎤 Defensa P2 · Bodegas Atlántico (2/12)": defensa/p2-bodegas/
   - Referencia Tecnológica:
       - "Árbol tecnológico completo": https://jmfiorisies.github.io/tech/
       - "OpenSSL / PKI": https://jmfiorisies.github.io/tech/openssl-pki/

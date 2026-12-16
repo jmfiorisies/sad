@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 590" role="img" aria-labelledby="t d">
+<title id="t">Una excepción bien hecha: solo una página y un campo</title>
+<desc id="d">La excepción quita las reglas de inyección SQL (attack-sqli) solo en la página /contacto (REQUEST_URI) y solo en el campo comentario (ARGS:comentario). En una tabla de páginas por campos, solo la casilla /contacto + comentario queda sin reglas SQL; en todas las demás el WAF sigue mirando. Probado: el comentario en /contacto da 200, un ataque en el campo nombre da 403 y el mismo comentario en /otra da 403.</desc>
+<style>
+  text { font-family: "DejaVu Sans", "Segoe UI", Arial, sans-serif; fill: #202124; }
+  .mono { font-family: "DejaVu Sans Mono", Consolas, "Courier New", monospace; }
+  .t { font-size: 20px; font-weight: bold; }
+  .n { font-size: 15px; font-weight: bold; }
+  .s { font-size: 15px; }
+  .p { font-size: 14px; }
+  .c { font-family: "DejaVu Sans Mono", Consolas, "Courier New", monospace; font-size: 14px; }
+</style>
+<rect x="1" y="1" width="758" height="588" rx="18" fill="#ffffff" stroke="#dadce0" stroke-width="2"/>
+<text x="24" y="38" class="t">Una excepción bien hecha: UNA página y UN campo</text>
+
+<!-- La regla -->
+<rect x="20" y="54" width="720" height="92" rx="10" fill="#202124"/>
+<text x="36" y="80" class="c" style="fill:#e8eaed">SecRule REQUEST_URI "@beginsWith <tspan style="fill:#8ab4f8" font-weight="bold">/contacto</tspan>" \</text>
+<text x="52" y="104" class="c" style="fill:#e8eaed">"id:1000,phase:1,pass,nolog,</text>
+<text x="52" y="128" class="c" style="fill:#e8eaed">ctl:ruleRemoveTargetByTag=<tspan style="fill:#f28b82" font-weight="bold">attack-sqli</tspan>;<tspan style="fill:#81c995" font-weight="bold">ARGS:comentario</tspan>"</text>
+
+<!-- Qué limita cada trozo -->
+<rect x="20" y="158" width="14" height="14" rx="3" fill="#1a73e8"/>
+<text x="42" y="171" class="p"><tspan font-weight="bold">/contacto</tspan> = la página (la fila)</text>
+<rect x="270" y="158" width="14" height="14" rx="3" fill="#188038"/>
+<text x="292" y="171" class="p"><tspan font-weight="bold">ARGS:comentario</tspan> = el campo (la columna)</text>
+<rect x="20" y="182" width="14" height="14" rx="3" fill="#d93025"/>
+<text x="42" y="195" class="p"><tspan font-weight="bold">attack-sqli</tspan> = qué reglas se quitan: solo las de inyección SQL</text>
+
+<!-- Rejilla -->
+<text x="250" y="232" class="n" text-anchor="middle">comentario</text>
+<text x="440" y="232" class="n" text-anchor="middle">nombre</text>
+<text x="630" y="232" class="n" text-anchor="middle">otros campos</text>
+<text x="146" y="276" class="n mono" text-anchor="end">/contacto</text>
+<text x="146" y="346" class="n mono" text-anchor="end">/otra</text>
+<text x="146" y="416" class="n" text-anchor="end">el resto</text>
+
+<rect x="160" y="246" width="180" height="60" rx="8" fill="#e6f4ea" stroke="#188038" stroke-width="3"/>
+<text x="250" y="272" class="p" text-anchor="middle" font-weight="bold" style="fill:#137333">sin reglas SQL</text>
+<text x="250" y="292" class="p" text-anchor="middle">(la excepción)</text>
+<g fill="#fce8e6" stroke="#d93025" stroke-width="1.5">
+  <rect x="350" y="246" width="180" height="60" rx="8"/><rect x="540" y="246" width="180" height="60" rx="8"/>
+  <rect x="160" y="316" width="180" height="60" rx="8"/><rect x="350" y="316" width="180" height="60" rx="8"/><rect x="540" y="316" width="180" height="60" rx="8"/>
+  <rect x="160" y="386" width="180" height="60" rx="8"/><rect x="350" y="386" width="180" height="60" rx="8"/><rect x="540" y="386" width="180" height="60" rx="8"/>
+</g>
+<g class="p" text-anchor="middle">
+  <text x="440" y="281">el WAF sigue mirando</text><text x="630" y="281">el WAF sigue mirando</text>
+  <text x="250" y="351">el WAF sigue mirando</text><text x="440" y="351">el WAF sigue mirando</text><text x="630" y="351">el WAF sigue mirando</text>
+  <text x="250" y="421">el WAF sigue mirando</text><text x="440" y="421">el WAF sigue mirando</text><text x="630" y="421">el WAF sigue mirando</text>
+</g>
+
+<!-- Prueba real -->
+<rect x="20" y="464" width="720" height="110" rx="10" fill="#f1f3f4"/>
+<text x="36" y="488" class="p" font-weight="bold">Comprobado en el laboratorio (WAF en On):</text>
+<text x="36" y="512" class="p">· el comentario de la clienta en /contacto → <tspan font-weight="bold" style="fill:#137333">200</tspan></text>
+<text x="36" y="534" class="p">· un ataque en el campo «nombre» de /contacto → <tspan font-weight="bold" style="fill:#c5221f">403</tspan></text>
+<text x="36" y="556" class="p">· el mismo comentario en /otra → <tspan font-weight="bold" style="fill:#c5221f">403</tspan>   (si alguna falla, la excepción es demasiado grande)</text>
+</svg>

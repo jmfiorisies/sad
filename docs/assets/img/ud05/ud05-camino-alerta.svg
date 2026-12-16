@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 540" role="img" aria-labelledby="t d">
+<title id="t">El camino de una alerta</title>
+<desc id="d">Cinco pasos: escribes la regla en firewall/suricata/local.rules (tu ordenador), la compruebas y cargas con ./lab.sh reglas (tu ordenador), provocas el tráfico desde ./lab.sh internet (el atacante), Suricata la apunta en /var/log/suricata/eve.json (el firewall) y la lees con ./lab.sh alertas (tu ordenador).</desc>
+<style>
+  text { font-family: "DejaVu Sans", "Segoe UI", Arial, sans-serif; fill: #202124; }
+  .mono { font-family: "DejaVu Sans Mono", Consolas, "Courier New", monospace; }
+  .t { font-size: 20px; font-weight: bold; }
+  .n { font-size: 16px; font-weight: bold; }
+  .s { font-size: 15px; }
+  .p { font-size: 14px; }
+  .b { font-size: 15px; font-weight: bold; fill: #ffffff; }
+  .c { font-size: 14px; font-weight: bold; }
+</style>
+<defs>
+  <marker id="ca-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3c4043"/></marker>
+</defs>
+<rect x="1" y="1" width="758" height="538" rx="18" fill="#ffffff" stroke="#dadce0" stroke-width="2"/>
+<text x="24" y="38" class="t">El camino de una alerta, paso a paso</text>
+<text x="736" y="38" class="p" text-anchor="end" font-weight="bold">dónde</text>
+
+<!-- flechas entre pasos -->
+<g stroke="#3c4043" stroke-width="2.5" marker-end="url(#ca-f)">
+  <line x1="44" y1="117" x2="44" y2="151"/>
+  <line x1="44" y1="209" x2="44" y2="243"/>
+  <line x1="44" y1="301" x2="44" y2="335"/>
+  <line x1="44" y1="393" x2="44" y2="427"/>
+</g>
+
+<!-- 1 -->
+<circle cx="44" cy="96" r="16" fill="#1a73e8"/><text x="44" y="101" class="b" text-anchor="middle">1</text>
+<rect x="72" y="62" width="500" height="76" rx="10" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1.5"/>
+<text x="86" y="85" class="n">Escribes la regla</text>
+<text x="86" y="108" class="s mono">firewall/suricata/local.rules</text>
+<text x="86" y="128" class="p">con tu editor · dentro del firewall es /lab/suricata/</text>
+<rect x="588" y="80" width="148" height="34" rx="17" fill="#f1f3f4" stroke="#5f6368"/>
+<text x="662" y="102" class="c" text-anchor="middle">tu ordenador</text>
+
+<!-- 2 -->
+<circle cx="44" cy="188" r="16" fill="#1a73e8"/><text x="44" y="193" class="b" text-anchor="middle">2</text>
+<rect x="72" y="154" width="500" height="76" rx="10" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1.5"/>
+<text x="86" y="177" class="n">Compruebas y cargas</text>
+<text x="86" y="200" class="s mono">./lab.sh reglas</text>
+<text x="86" y="220" class="p">si hay un error no carga nada y te dice la línea</text>
+<rect x="588" y="172" width="148" height="34" rx="17" fill="#f1f3f4" stroke="#5f6368"/>
+<text x="662" y="194" class="c" text-anchor="middle">tu ordenador</text>
+
+<!-- 3 -->
+<circle cx="44" cy="280" r="16" fill="#d93025"/><text x="44" y="285" class="b" text-anchor="middle">3</text>
+<rect x="72" y="246" width="500" height="76" rx="10" fill="#fce8e6" stroke="#d93025" stroke-width="1.5"/>
+<text x="86" y="269" class="n">Provocas el tráfico</text>
+<text x="86" y="292" class="s mono">./lab.sh internet  →  ping · nmap · curl</text>
+<text x="86" y="312" class="p">al acabar, sales con exit</text>
+<rect x="588" y="264" width="148" height="34" rx="17" fill="#fce8e6" stroke="#d93025"/>
+<text x="662" y="286" class="c" text-anchor="middle">el atacante</text>
+
+<!-- 4 -->
+<circle cx="44" cy="372" r="16" fill="#9334e6"/><text x="44" y="377" class="b" text-anchor="middle">4</text>
+<rect x="72" y="338" width="500" height="76" rx="10" fill="#f3e8fd" stroke="#9334e6" stroke-width="1.5"/>
+<text x="86" y="361" class="n">Suricata lo apunta</text>
+<text x="86" y="384" class="s mono">/var/log/suricata/eve.json</text>
+<text x="86" y="404" class="p">un JSON por línea · tu msg sale en «signature»</text>
+<rect x="588" y="356" width="148" height="34" rx="17" fill="#fef7e0" stroke="#e37400"/>
+<text x="662" y="378" class="c" text-anchor="middle">el firewall</text>
+
+<!-- 5 -->
+<circle cx="44" cy="464" r="16" fill="#188038"/><text x="44" y="469" class="b" text-anchor="middle">5</text>
+<rect x="72" y="430" width="500" height="76" rx="10" fill="#e6f4ea" stroke="#188038" stroke-width="1.5"/>
+<text x="86" y="453" class="n">Lo lees</text>
+<text x="86" y="476" class="s mono">./lab.sh alertas</text>
+<text x="86" y="496" class="p">hora · origen → destino:puerto · msg</text>
+<rect x="588" y="448" width="148" height="34" rx="17" fill="#f1f3f4" stroke="#5f6368"/>
+<text x="662" y="470" class="c" text-anchor="middle">tu ordenador</text>
+</svg>

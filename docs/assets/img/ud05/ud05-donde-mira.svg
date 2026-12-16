@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" role="img" aria-labelledby="t d">
+<title id="t">Suricata mira antes del DNAT</title>
+<desc id="d">En la wan, la petición del atacante va de 203.0.113.50 a 203.0.113.254 puerto 80: eso es lo que ve Suricata. Después del DNAT va de 10.10.20.254 a 10.10.20.20 puerto 8080: eso es lo que ve el WAF. 203.0.113.254 no está en HOME_NET, así que una regla web con destino HOME_NET no salta nunca; con destino any, sí.</desc>
+<style>
+  text { font-family: "DejaVu Sans", "Segoe UI", Arial, sans-serif; fill: #202124; }
+  .mono { font-family: "DejaVu Sans Mono", Consolas, "Courier New", monospace; }
+  .t { font-size: 20px; font-weight: bold; }
+  .n { font-size: 16px; font-weight: bold; }
+  .s { font-size: 15px; }
+  .w { fill: #ffffff; }
+</style>
+<defs>
+  <marker id="dm-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3c4043"/></marker>
+</defs>
+<rect x="1" y="1" width="758" height="498" rx="18" fill="#ffffff" stroke="#dadce0" stroke-width="2"/>
+<text x="24" y="38" class="t">Suricata mira en la wan: ANTES del DNAT</text>
+
+<!-- Antes -->
+<rect x="20" y="58" width="320" height="150" rx="12" fill="#f3e8fd" stroke="#9334e6" stroke-width="2.5"/>
+<rect x="36" y="74" width="22" height="16" rx="3" fill="#9334e6"/><path d="M58,78 l9,-5 v20 l-9,-5 z" fill="#9334e6"/>
+<text x="76" y="88" class="n">En la wan: lo ve Suricata</text>
+<text x="36" y="128" class="s">origen</text>
+<text x="118" y="128" class="s mono">203.0.113.50</text>
+<text x="36" y="158" class="s">destino</text>
+<text x="118" y="158" class="s mono" font-weight="bold">203.0.113.254:80</text>
+<text x="36" y="190" class="s">la IP pública del firewall</text>
+
+<!-- DNAT -->
+<line x1="344" y1="133" x2="414" y2="133" stroke="#3c4043" stroke-width="3" marker-end="url(#dm-f)"/>
+<text x="380" y="120" class="n" text-anchor="middle">DNAT</text>
+
+<!-- Después -->
+<rect x="420" y="58" width="320" height="150" rx="12" fill="#fef7e0" stroke="#e37400" stroke-width="2.5"/>
+<text x="436" y="88" class="n">En la DMZ: lo ve el WAF</text>
+<text x="436" y="128" class="s">origen</text>
+<text x="518" y="128" class="s mono">10.10.20.254</text>
+<text x="436" y="158" class="s">destino</text>
+<text x="518" y="158" class="s mono">10.10.20.20:8080</text>
+<text x="436" y="190" class="s">el WAF, ya dentro</text>
+
+<!-- HOME_NET -->
+<rect x="20" y="226" width="720" height="92" rx="12" fill="#f1f3f4" stroke="#5f6368" stroke-width="1.5"/>
+<text x="36" y="256" class="s mono" font-weight="bold">$HOME_NET</text>
+<text x="128" y="256" class="s mono">= 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16</text>
+<text x="36" y="282" class="s">Las redes privadas: la DMZ (10.10.20.0/24) está dentro.</text>
+<text x="36" y="306" class="s"><tspan class="mono" font-weight="bold">203.0.113.254</tspan> NO está: para Suricata es de fuera.</text>
+
+<!-- Mal -->
+<rect x="20" y="336" width="720" height="68" rx="12" fill="#fce8e6" stroke="#d93025" stroke-width="2"/>
+<circle cx="46" cy="370" r="13" fill="#d93025"/><path d="M40.5,364.5 L51.5,375.5 M51.5,364.5 L40.5,375.5" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>
+<text x="70" y="364" class="s mono">alert http … -&gt; $HOME_NET any (…)</text>
+<text x="70" y="390" class="s">La regla carga sin error… y no salta nunca con la web.</text>
+
+<!-- Bien -->
+<rect x="20" y="416" width="720" height="68" rx="12" fill="#e6f4ea" stroke="#188038" stroke-width="2"/>
+<circle cx="46" cy="450" r="13" fill="#188038"/><path d="M39.5,450 l4.5,5 l8.5,-10" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="70" y="444" class="s mono">alert http … -&gt; any any (…)</text>
+<text x="70" y="470" class="s">Salta: <tspan class="mono">203.0.113.50 → 203.0.113.254:80  LAB inyeccion SQL…</tspan></text>
+</svg>

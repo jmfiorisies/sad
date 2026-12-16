@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" role="img" aria-labelledby="t d">
+<title id="t">IDS frente a IPS</title>
+<desc id="d">En modo IDS Suricata mira una copia del tráfico: avisa, pero el paquete llega igual (action allowed). En modo IPS el tráfico pasa por dentro de Suricata a través de la cola NFQUEUE: con una regla drop, el paquete no llega (action blocked, BLOQUEADO).</desc>
+<style>
+  text { font-family: "DejaVu Sans", "Segoe UI", Arial, sans-serif; fill: #202124; }
+  .mono { font-family: "DejaVu Sans Mono", Consolas, "Courier New", monospace; }
+  .t { font-size: 20px; font-weight: bold; }
+  .n { font-size: 17px; font-weight: bold; }
+  .s { font-size: 15px; }
+  .p { font-size: 14px; }
+</style>
+<defs>
+  <marker id="ii-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3c4043"/></marker>
+</defs>
+<rect x="1" y="1" width="758" height="468" rx="18" fill="#ffffff" stroke="#dadce0" stroke-width="2"/>
+<text x="24" y="38" class="t">IDS frente a IPS: la diferencia es DÓNDE se pone</text>
+
+<!-- IDS -->
+<rect x="20" y="56" width="720" height="190" rx="12" fill="#fef7e0" stroke="#e37400" stroke-width="2"/>
+<text x="36" y="84" class="n">IDS · las cámaras</text>
+<text x="724" y="84" class="s mono" text-anchor="end" font-weight="bold">./lab.sh ids</text>
+<text x="36" y="118" class="s">atacante</text>
+<line x1="110" y1="113" x2="560" y2="113" stroke="#3c4043" stroke-width="3" marker-end="url(#ii-f)"/>
+<text x="572" y="118" class="s">la tienda</text>
+<text x="572" y="138" class="p">el ping llega</text>
+<line x1="300" y1="116" x2="300" y2="160" stroke="#9334e6" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="312" y="146" class="p">copia</text>
+<rect x="236" y="162" width="134" height="40" rx="8" fill="#9334e6"/>
+<rect x="248" y="174" width="20" height="15" rx="3" fill="#ffffff"/><path d="M268,178 l8,-5 v19 l-8,-5 z" fill="#ffffff"/>
+<text x="284" y="188" class="p" style="fill:#ffffff" font-weight="bold">Suricata</text>
+<text x="388" y="180" class="s">avisa (alerta) · no para nada</text>
+<text x="388" y="204" class="p mono">"action": "allowed"</text>
+<text x="36" y="232" class="p">Si Suricata se cae, no pasa nada. Si se equivoca: una alerta de más.</text>
+
+<!-- IPS -->
+<rect x="20" y="262" width="720" height="190" rx="12" fill="#fce8e6" stroke="#d93025" stroke-width="2"/>
+<text x="36" y="290" class="n">IPS · el vigilante que corta</text>
+<text x="724" y="290" class="s mono" text-anchor="end" font-weight="bold">./lab.sh ips</text>
+<text x="36" y="344" class="s">atacante</text>
+<line x1="110" y1="339" x2="234" y2="339" stroke="#3c4043" stroke-width="3" marker-end="url(#ii-f)"/>
+<rect x="236" y="314" width="134" height="50" rx="8" fill="#9334e6"/>
+<rect x="248" y="331" width="20" height="15" rx="3" fill="#ffffff"/><path d="M268,335 l8,-5 v19 l-8,-5 z" fill="#ffffff"/>
+<text x="284" y="345" class="p" style="fill:#ffffff" font-weight="bold">Suricata</text>
+<text x="303" y="386" class="p" text-anchor="middle">en medio (NFQUEUE)</text>
+<line x1="370" y1="339" x2="440" y2="339" stroke="#3c4043" stroke-width="3" stroke-dasharray="6 5"/>
+<circle cx="458" cy="339" r="15" fill="#d93025"/><path d="M451.5,332.5 L464.5,345.5 M464.5,332.5 L451.5,345.5" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+<text x="572" y="344" class="s">la tienda</text>
+<text x="572" y="364" class="p">el ping NO llega</text>
+<text x="458" y="380" class="s" text-anchor="middle" font-weight="bold">drop</text>
+<text x="372" y="410" class="p mono">"action": "blocked"  →  [BLOQUEADO]</text>
+<text x="36" y="438" class="p">Si Suricata se cae, puede cortar el tráfico. Si se equivoca: deja fuera a un cliente.</text>
+</svg>

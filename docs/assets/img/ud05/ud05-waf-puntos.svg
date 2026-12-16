@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" role="img" aria-labelledby="t d">
+<title id="t">Cómo suma puntos el WAF</title>
+<desc id="d">Cada regla de la CRS que salta suma puntos: aviso 3, crítico 5. La visita normal ?id=1 suma 3 (regla 920350) y pasa con 200. La inyección ?id=1' OR '1'='1 suma 3 + 5 = 8 y recibe 403. La inyección con UNION suma 3 + 5 + 5 + 5 + 5 = 23 y recibe 403. El umbral es 5.</desc>
+<style>
+  text { font-family: "DejaVu Sans", "Segoe UI", Arial, sans-serif; fill: #202124; }
+  .mono { font-family: "DejaVu Sans Mono", Consolas, "Courier New", monospace; }
+  .t { font-size: 20px; font-weight: bold; }
+  .s { font-size: 15px; }
+  .p { font-size: 14px; }
+  .q { font-family: "DejaVu Sans Mono", Consolas, "Courier New", monospace; font-size: 14px; font-weight: bold; }
+  .v { font-size: 15px; font-weight: bold; }
+  .h { paint-order: stroke; stroke: #ffffff; stroke-width: 6px; stroke-linejoin: round; }
+</style>
+<rect x="1" y="1" width="758" height="498" rx="18" fill="#ffffff" stroke="#dadce0" stroke-width="2"/>
+<text x="24" y="38" class="t">El WAF no bloquea por una regla: suma puntos</text>
+<text x="24" y="64" class="s">Cada regla que salta suma: <tspan font-weight="bold">aviso = 3</tspan> · <tspan font-weight="bold">crítico = 5</tspan>. Si el total llega al umbral (5): 403.</text>
+
+<!-- umbral: 1 punto = 24 px, empieza en x=175 -->
+<line x1="295" y1="84" x2="295" y2="420" stroke="#d93025" stroke-width="2.5" stroke-dasharray="8 5"/>
+<text x="301" y="98" class="p" font-weight="bold" style="fill:#d93025">umbral 5</text>
+
+<!-- Petición 1 -->
+<text x="24" y="135" class="q">GET /?id=1</text>
+<rect x="175" y="114" width="72" height="30" rx="4" fill="#fbbc04"/>
+<text x="211" y="134" class="v" text-anchor="middle">+3</text>
+<text x="211" y="162" class="p mono h" text-anchor="middle">920350</text>
+<text x="330" y="135" class="s">Total <tspan font-weight="bold">3</tspan> &lt; 5  →  </text>
+<rect x="470" y="116" width="150" height="28" rx="14" fill="#e6f4ea" stroke="#188038" stroke-width="1.5"/>
+<text x="545" y="135" class="p" text-anchor="middle" font-weight="bold" style="fill:#137333">200 · pasa</text>
+
+<!-- Petición 2 -->
+<text x="24" y="225" class="q">?id=1' OR '1'='1</text>
+<rect x="175" y="204" width="72" height="30" rx="4" fill="#fbbc04"/>
+<text x="211" y="224" class="v" text-anchor="middle">+3</text>
+<rect x="247" y="204" width="120" height="30" rx="4" fill="#ea4335"/>
+<text x="307" y="224" class="v" text-anchor="middle" style="fill:#ffffff">+5</text>
+<text x="211" y="252" class="p mono h" text-anchor="middle">920350</text>
+<text x="307" y="252" class="p mono h" text-anchor="middle">942100</text>
+<text x="390" y="225" class="s">Total <tspan font-weight="bold">8</tspan> ≥ 5  →  </text>
+<rect x="530" y="206" width="190" height="28" rx="14" fill="#fce8e6" stroke="#d93025" stroke-width="1.5"/>
+<text x="625" y="225" class="p" text-anchor="middle" font-weight="bold" style="fill:#c5221f">403 · BLOQUEADA</text>
+
+<!-- Petición 3 -->
+<text x="24" y="315" class="q">?id=1 UNION…</text>
+<rect x="175" y="294" width="72" height="30" rx="4" fill="#fbbc04"/>
+<text x="211" y="314" class="v" text-anchor="middle">+3</text>
+<rect x="247" y="294" width="120" height="30" rx="4" fill="#ea4335" stroke="#ffffff" stroke-width="2"/>
+<rect x="367" y="294" width="120" height="30" rx="4" fill="#ea4335" stroke="#ffffff" stroke-width="2"/>
+<rect x="487" y="294" width="120" height="30" rx="4" fill="#ea4335" stroke="#ffffff" stroke-width="2"/>
+<rect x="607" y="294" width="120" height="30" rx="4" fill="#ea4335" stroke="#ffffff" stroke-width="2"/>
+<text x="307" y="314" class="v" text-anchor="middle" style="fill:#ffffff">+5</text>
+<text x="427" y="314" class="v" text-anchor="middle" style="fill:#ffffff">+5</text>
+<text x="547" y="314" class="v" text-anchor="middle" style="fill:#ffffff">+5</text>
+<text x="667" y="314" class="v" text-anchor="middle" style="fill:#ffffff">+5</text>
+<text x="211" y="342" class="p mono h" text-anchor="middle">920350</text>
+<text x="307" y="342" class="p mono h" text-anchor="middle">942100</text>
+<text x="427" y="342" class="p mono h" text-anchor="middle">942190</text>
+<text x="547" y="342" class="p mono h" text-anchor="middle">942270</text>
+<text x="667" y="342" class="p mono h" text-anchor="middle">942360</text>
+<text x="330" y="378" class="s">Total <tspan font-weight="bold">23</tspan> ≥ 5  →  </text>
+<rect x="480" y="359" width="190" height="28" rx="14" fill="#fce8e6" stroke="#d93025" stroke-width="1.5"/>
+<text x="575" y="378" class="p" text-anchor="middle" font-weight="bold" style="fill:#c5221f">403 · BLOQUEADA</text>
+
+<!-- Leyenda -->
+<rect x="24" y="430" width="712" height="56" rx="10" fill="#f1f3f4"/>
+<text x="40" y="453" class="p"><tspan class="mono" font-weight="bold">920350</tspan> = la cabecera Host es una IP (entramos por IP): +3 en TODAS.</text>
+<text x="40" y="475" class="p"><tspan class="mono" font-weight="bold">949110</tspan> = la que hace la suma («Total Score») y, en modo On, bloquea.</text>
+</svg>

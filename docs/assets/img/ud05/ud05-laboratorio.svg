@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 580" role="img" aria-labelledby="t d">
+<title id="t">El plano del laboratorio docker-sad-ud56</title>
+<desc id="d">El atacante (internet, 203.0.113.50) pide la web a la IP pública del firewall (203.0.113.254). Suricata mira la tarjeta wan del firewall. El firewall manda la web con un DNAT al WAF (10.10.20.20:8080) y el WAF a la tienda (10.10.20.10:80). En la DMZ también está el servidor (10.10.20.30) de la UD6.</desc>
+<style>
+  text { font-family: "DejaVu Sans", "Segoe UI", Arial, sans-serif; fill: #202124; }
+  .mono { font-family: "DejaVu Sans Mono", Consolas, "Courier New", monospace; }
+  .t { font-size: 20px; font-weight: bold; }
+  .n { font-size: 17px; font-weight: bold; }
+  .s { font-size: 15px; }
+  .p { font-size: 14px; }
+</style>
+<defs>
+  <marker id="lab-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3c4043"/></marker>
+</defs>
+<rect x="1" y="1" width="758" height="578" rx="18" fill="#ffffff" stroke="#dadce0" stroke-width="2"/>
+<text x="24" y="38" class="t">El laboratorio de la UD5: cinco máquinas en Docker</text>
+
+<!-- Zona Internet -->
+<rect x="16" y="58" width="194" height="370" rx="12" fill="#fce8e6" fill-opacity="0.45" stroke="#d93025" stroke-dasharray="7 5" stroke-width="1.5"/>
+<text x="26" y="82" class="p" font-weight="bold">«Internet»</text>
+<text x="26" y="101" class="p mono">203.0.113.0/24</text>
+
+<rect x="30" y="160" width="166" height="128" rx="10" fill="#ffffff" stroke="#d93025" stroke-width="2.5"/>
+<text x="113" y="189" class="n" text-anchor="middle">internet</text>
+<text x="113" y="212" class="s mono" text-anchor="middle">203.0.113.50</text>
+<text x="113" y="238" class="s" text-anchor="middle">el atacante</text>
+<text x="113" y="262" class="p" text-anchor="middle">ping · nmap · curl</text>
+
+<!-- Firewall -->
+<rect x="232" y="140" width="178" height="190" rx="10" fill="#fef7e0" stroke="#e37400" stroke-width="2.5"/>
+<text x="321" y="169" class="n" text-anchor="middle">firewall</text>
+<text x="321" y="193" class="p" text-anchor="middle">el vigilante (UD3)</text>
+<text x="244" y="223" class="p mono">wan 203.0.113.254</text>
+<text x="244" y="247" class="p mono">dmz 10.10.20.254</text>
+<rect x="244" y="266" width="154" height="50" rx="8" fill="#f3e8fd" stroke="#9334e6" stroke-width="2"/>
+<!-- cámara -->
+<rect x="254" y="281" width="22" height="16" rx="3" fill="#9334e6"/>
+<path d="M276,285 l9,-5 v20 l-9,-5 z" fill="#9334e6"/>
+<text x="292" y="288" class="p" font-weight="bold">Suricata</text>
+<text x="292" y="307" class="p">mira la wan</text>
+
+<!-- Zona DMZ -->
+<rect x="432" y="58" width="312" height="370" rx="12" fill="#e8f0fe" fill-opacity="0.5" stroke="#1a73e8" stroke-dasharray="7 5" stroke-width="1.5"/>
+<text x="444" y="82" class="p" font-weight="bold">DMZ</text>
+<text x="486" y="82" class="p mono">10.10.20.0/24</text>
+
+<rect x="448" y="100" width="280" height="84" rx="10" fill="#ffffff" stroke="#e37400" stroke-width="2.5"/>
+<text x="462" y="128" class="n">waf</text>
+<text x="504" y="128" class="s mono">10.10.20.20:8080</text>
+<text x="462" y="153" class="s">ModSecurity + OWASP CRS</text>
+<text x="462" y="174" class="p">el dependiente que lee cada pedido</text>
+
+<rect x="448" y="216" width="280" height="84" rx="10" fill="#ffffff" stroke="#188038" stroke-width="2.5"/>
+<text x="462" y="244" class="n">tienda</text>
+<text x="530" y="244" class="s mono">10.10.20.10:80</text>
+<text x="462" y="269" class="s">la web de la bodega</text>
+<text x="462" y="290" class="p">contesta 200 si le llega</text>
+
+<rect x="448" y="332" width="280" height="80" rx="10" fill="#ffffff" stroke="#5f6368" stroke-width="2"/>
+<text x="462" y="360" class="n">servidor</text>
+<text x="548" y="360" class="s mono">10.10.20.30</text>
+<text x="462" y="386" class="s">es de la UD6 (bastionado)</text>
+
+<!-- Flechas -->
+<line x1="196" y1="214" x2="230" y2="214" stroke="#3c4043" stroke-width="2.5" marker-end="url(#lab-f)"/>
+<circle cx="213" cy="196" r="12" fill="#d93025"/><text x="213" y="201" class="p" fill="#ffffff" style="fill:#ffffff" text-anchor="middle" font-weight="bold">1</text>
+<path d="M410,172 C430,172 426,142 446,142" fill="none" stroke="#3c4043" stroke-width="2.5" marker-end="url(#lab-f)"/>
+<circle cx="421" cy="118" r="12" fill="#e37400"/><text x="421" y="123" class="p" style="fill:#ffffff" text-anchor="middle" font-weight="bold">2</text>
+<line x1="588" y1="184" x2="588" y2="214" stroke="#3c4043" stroke-width="2.5" marker-end="url(#lab-f)"/>
+<circle cx="610" cy="199" r="12" fill="#188038"/><text x="610" y="204" class="p" style="fill:#ffffff" text-anchor="middle" font-weight="bold">3</text>
+
+<!-- Leyenda -->
+<circle cx="34" cy="462" r="12" fill="#d93025"/><text x="34" y="467" class="p" style="fill:#ffffff" text-anchor="middle" font-weight="bold">1</text>
+<text x="56" y="467" class="s">El atacante pide <tspan class="mono">http://203.0.113.254</tspan> (la IP pública del firewall).</text>
+<circle cx="34" cy="500" r="12" fill="#e37400"/><text x="34" y="505" class="p" style="fill:#ffffff" text-anchor="middle" font-weight="bold">2</text>
+<text x="56" y="505" class="s">El firewall la manda al WAF con un DNAT. Suricata ya la ha visto en la wan.</text>
+<circle cx="34" cy="538" r="12" fill="#188038"/><text x="34" y="543" class="p" style="fill:#ffffff" text-anchor="middle" font-weight="bold">3</text>
+<text x="56" y="543" class="s">Si el WAF la deja pasar, la pide a la tienda. Si no, contesta 403.</text>
+</svg>
